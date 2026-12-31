@@ -6,7 +6,7 @@
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>body{margin:0}[hidden]{display:none!important}</style>
 <title>Silver</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:wght@400;600&family=Figtree:wght@400;500;600&family=Inter:wght@400;500;600&family=Nunito+Sans:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500&family=Dancing+Script:wght@500&family=Courier+Prime&family=Cinzel:wght@500;600&family=Cormorant+Garamond:wght@500;600;700&family=EB+Garamond:wght@400;600&family=Figtree:wght@400;500;600&family=Inter:wght@400;500;600&family=Nunito+Sans:wght@400;600&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
 /* barra lateral nocturna + hojas de agenda lisas */
 :root{--c1:#104F55;--c2:#32746D;--c3:#9EC5AB;--on1:#F1F8F4;--on2:#fff;--pat:6%;--psize:22px;--disp:'Cormorant Garamond',Georgia,serif;--body:'Figtree',system-ui,sans-serif}
@@ -85,7 +85,7 @@ label.ck{display:flex;gap:8px;align-items:center;color:var(--ink)}label.ck input
 .burger{display:none}
 #reader{position:fixed;inset:0;z-index:12;background:var(--bg);display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) 8px env(safe-area-inset-bottom,0px)}
 .rbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;padding:5px 0}.rbar input{width:72px}.rbar select{width:auto}
-#rscroll{flex:1;overflow:auto;min-height:0}#rpagebox{position:relative;margin:0 auto;background:#fff;color:#111}#rmarks{max-width:700px;margin:16px auto}
+#rbody{flex:1;min-height:0;display:flex;position:relative;overflow:hidden}#rscroll{flex:1;overflow:auto;min-width:0}#rpagebox{position:relative;margin:0 auto;background:#fff;color:#111}#rmarks{position:absolute;top:0;bottom:0;right:0;width:min(320px,86%);overflow:auto;padding:12px;background:var(--card);border-left:1px solid var(--line);box-shadow:-8px 0 24px #0002;transform:translateX(105%);visibility:hidden;transition:transform .2s,visibility .2s;z-index:2}#rmarks.open{transform:none;visibility:visible}
 #rpagebox canvas{display:block}.hls,.textLayer{position:absolute;inset:0;overflow:hidden}.hls i{position:absolute;opacity:.4}
 .textLayer{line-height:1;text-size-adjust:none}.textLayer :is(span,br){position:absolute;color:transparent;white-space:pre;transform-origin:0 0;cursor:text}.textLayer ::selection{background:rgba(50,116,109,.35)}
 .quote{margin:0 0 14px;padding:18px 22px;border-radius:14px;color:#14262A}.quote blockquote{margin:0;font:600 1.35rem/1.35 var(--disp);white-space:pre-wrap;overflow-wrap:anywhere}.quote figcaption{margin-top:6px;font-size:13px}
@@ -93,6 +93,25 @@ label.ck{display:flex;gap:8px;align-items:center;color:var(--ink)}label.ck input
 .books-list{display:flex;flex-direction:column;gap:8px}.books-list .card{padding:10px 14px}.books-list .card h2{font-size:1.15rem}.books-list .card header{margin-bottom:2px}.books-list .card p{margin:4px 0}
 .books-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.books-grid .card{padding:12px}.books-grid h2{font-size:1.15rem;overflow-wrap:anywhere}
 .swb{width:28px;height:28px;padding:0;border-radius:50%}.rbar input[type=color]{width:40px;height:30px}
+.page{border-radius:14px;border:1px solid var(--line);padding:16px 20px;min-width:0;overflow-wrap:anywhere;line-height:1.6}
+.page header{display:flex;justify-content:space-between;align-items:center}.page header button{color:inherit}.page p{white-space:pre-wrap;margin:8px 0}.page h3{font-family:inherit;font-size:1.3em}
+.page.ruled p{background-image:repeating-linear-gradient(transparent 0 calc(1.6em - 1px),#80808055 calc(1.6em - 1px) 1.6em)}
+.mood{display:inline-block;border:2px solid;border-radius:20px;padding:0 10px;font-size:.85em;margin:4px 0}.stick{font-size:1.8em;text-align:right;letter-spacing:.2em}
+.multi{border:1px solid var(--line);border-radius:8px;display:flex;flex-wrap:wrap;gap:4px 12px;font-size:18px}.multi legend{font-size:13px;color:var(--mute)}.multi label{display:flex;gap:4px;align-items:center;color:var(--ink);margin:2px 0}.multi input{width:16px;margin:0}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 16px;padding:8px 4px}
+.polaroid{margin:0;background:#fff;color:#1d2628;padding:8px 8px 10px;box-shadow:0 4px 14px #0003;transform:rotate(var(--tilt));min-width:0;overflow-wrap:anywhere}
+.polaroid>button{padding:0;border:0;background:none;width:100%}.polaroid .thumb,.album .thumb{aspect-ratio:1;border-radius:0;display:block;margin:0 0 6px}
+.polaroid figcaption{text-align:center;font-family:'Caveat',cursive;font-size:1.25rem;line-height:1.1}.polaroid figcaption small{display:block;font-size:.8em;opacity:.7}
+.nophoto{display:grid;place-items:center;aspect-ratio:1;background:var(--c3);color:var(--c1);font-size:2.4rem;margin-bottom:6px}
+.timeline{list-style:none;margin:0;padding:0;position:relative}.timeline::before{content:'✦';position:absolute;left:50%;top:-4px;transform:translateX(-50%);color:var(--acc)}
+.timeline::after{content:'';position:absolute;left:50%;top:18px;bottom:0;width:2px;background:var(--line)}
+.timeline li{width:50%;padding:18px 26px 10px 8px;position:relative}.timeline li:nth-child(even){margin-left:50%;padding:18px 8px 10px 26px}
+.timeline li::before{content:'';position:absolute;width:12px;height:12px;border-radius:50%;background:var(--c2);top:42px;right:-6px;z-index:1}.timeline li:nth-child(even)::before{left:-5px}
+.timeline .polaroid{max-width:260px;margin-left:auto}.timeline li:nth-child(even) .polaroid{margin-left:0}
+.albums{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px}.album{padding:8px;text-align:left;box-shadow:5px 5px 0 var(--line),10px 10px 0 color-mix(in srgb,var(--line) 55%,transparent)}.album small{display:block;color:var(--mute)}
+.viewer .thumb{aspect-ratio:auto;max-height:60vh;object-fit:contain}
+@media(max-width:560px){.timeline::before,.timeline::after{left:8px}.timeline li,.timeline li:nth-child(even){width:auto;margin:0;padding:14px 4px 8px 30px}.timeline li::before,.timeline li:nth-child(even)::before{left:3px;right:auto}.timeline .polaroid,.timeline li:nth-child(even) .polaroid{margin:0 auto}}
+#gate .ck{display:flex}#gate .ck input{display:inline;width:18px}#later{margin-top:8px}
 #gate{position:fixed;inset:0;z-index:40;background:var(--c1);display:grid;place-items:center;padding:16px}#gate>*{background:var(--card);color:var(--ink);border-radius:16px;padding:22px;width:min(360px,100%)}#gate button{width:100%}#lerr{color:var(--bad)}
 @media(max-width:760px){
  aside{position:fixed;z-index:15;left:0;top:0;height:100%;transform:translateX(-102%);transition:transform .2s;width:250px!important;padding-top:calc(18px + env(safe-area-inset-top,0px))}
@@ -119,7 +138,62 @@ const say=m=>{gate.innerHTML='<div><h2>✦ Silver</h2><p>'+m+'</p></div>'};
 if(!window.supabase){say('No pude cargar la app. Revisá tu conexión y recargá la página.');window.claude={use:()=>new Promise(()=>{})};return}
 const sb=window.supabase.createClient(URL_,KEY);
 let me=null,ready;const login=new Promise(r=>ready=r);
-function enter(user){me=user.id;gate.remove();ready()}
+function enter(user){me=user.id;unlock().catch(()=>say('No pude comprobar tu cifrado. Revisá la conexión y recargá la página.'))}
+function open_(){gate.remove();ready()}
+
+/* cifrado: AES-GCM en el dispositivo. La clave de datos se guarda envuelta con tu clave secreta */
+let K=null,keyRow=null;const KID='__key',MAGIC=[83,76,86,49],enc=new TextEncoder(),dec=new TextDecoder();
+const b64=u=>{u=new Uint8Array(u);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
+const unb=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const rand=n=>crypto.getRandomValues(new Uint8Array(n));
+const gcm=(iv,aad)=>({name:'AES-GCM',iv,additionalData:enc.encode(aad)});
+async function kek(pass,salt){const base=await crypto.subtle.importKey('raw',enc.encode(pass.normalize()),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['wrapKey','unwrapKey'])}
+const unwrap=async(pass,rec,extractable)=>crypto.subtle.unwrapKey('raw',unb(rec.wrapped),await kek(pass,unb(rec.salt)),gcm(unb(rec.iv),'silver-key'),'AES-GCM',extractable,['encrypt','decrypt']);
+async function wrap(key,pass){const salt=rand(16),iv=rand(12);return{salt:b64(salt),iv:b64(iv),wrapped:b64(await crypto.subtle.wrapKey('raw',key,await kek(pass,salt),gcm(iv,'silver-key')))}}
+async function seal(id,o){if(!K)return o;const iv=rand(12);return{enc:1,iv:b64(iv),ct:b64(await crypto.subtle.encrypt(gcm(iv,me+'/'+id),K,enc.encode(JSON.stringify(o))))}}
+async function unseal(id,d){if(!d.enc)return d;return JSON.parse(dec.decode(await crypto.subtle.decrypt(gcm(unb(d.iv),me+'/'+id),K,unb(d.ct))))}
+async function sealBlob(path,blob){if(!K)return blob;const iv=rand(12);return new Blob([new Uint8Array(MAGIC),iv,await crypto.subtle.encrypt(gcm(iv,path),K,await blob.arrayBuffer())],{type:'application/octet-stream'})}
+const isSealed=async blob=>{const h=new Uint8Array(await blob.slice(0,4).arrayBuffer());return MAGIC.every((v,i)=>h[i]===v)};
+async function unsealBlob(path,blob){if(!await isSealed(blob))return blob;if(!K)throw new Error('locked');const iv=new Uint8Array(await blob.slice(4,16).arrayBuffer());return new Blob([await crypto.subtle.decrypt(gcm(iv,path),K,await blob.slice(16).arrayBuffer())])}
+/* recordar la clave en este dispositivo (no se puede extraer del navegador) */
+const idb=(mode,fn)=>new Promise((ok,no)=>{const r=indexedDB.open('silver',1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onerror=()=>no(r.error);r.onsuccess=()=>{const tx=r.result.transaction('k',mode),q=fn(tx.objectStore('k'));tx.oncomplete=()=>{ok(q.result);r.result.close()};tx.onerror=()=>no(tx.error)}});
+const forget=()=>idb('readwrite',s=>s.delete(me||'')).catch(()=>{});
+const skip=()=>{try{return sessionStorage.getItem('silver-sin-cifrar')}catch{return null}};
+async function unlock(){say('Abriendo…');
+ const {data,error}=await sb.from('silver_items').select('id,data').eq('id',KID);if(error)throw error;
+ keyRow=data[0]?.data||null;
+ if(!keyRow){if(skip()){open_();return}setup();return}
+ K=await idb('readonly',s=>s.get(me)).catch(()=>null)||null;
+ if(K){try{if(keyRow.check)await unseal('check',keyRow.check);await finish();return}catch{K=null;await forget()}}
+ ask()}
+const passForm=(title,text,fields,button,extra='')=>{gate.innerHTML=`<form><h2>${title}</h2><p>${text}</p>${fields}<label class="ck"><input type="checkbox" id="keep">Recordar en este dispositivo (usalo solo si es tuyo)</label><p id="lerr" role="alert"></p><button class="pri" id="lgo">${button}</button>${extra}</form>`};
+const field=(id,label)=>`<label>${label}<input id="${id}" type="password" autocomplete="off" required></label>`;
+function ask(){passForm('✦ Silver está cifrada','Ingresá tu clave secreta.',field('k1','Clave secreta'),'Desbloquear');
+ gate.querySelector('form').onsubmit=async e=>{e.preventDefault();e.stopPropagation();$('#lgo').disabled=true;$('#lerr').textContent='Comprobando…';const keep=$('#keep').checked;
+  try{K=await unwrap($('#k1').value,keyRow,false)}catch{$('#lerr').textContent='Esa no es la clave.';$('#lgo').disabled=false;return}
+  if(keep)await idb('readwrite',s=>s.put(K,me)).catch(()=>{});
+  finish().catch(()=>say('No pude terminar. Recargá la página para continuar; no se perdió nada.'))}}
+function setup(){passForm('✦ Cifrar Silver','Creá una clave secreta, distinta de tu contraseña. <b>Si la olvidás, tus datos no se pueden recuperar.</b> Anotala en un lugar seguro.',field('k1','Clave secreta (12 caracteres o más)')+field('k2','Repetila'),'Cifrar mis datos','<button type="button" id="later">Ahora no</button>');
+ $('#later').onclick=()=>{try{sessionStorage.setItem('silver-sin-cifrar','1')}catch{}open_()};
+ gate.querySelector('form').onsubmit=async e=>{e.preventDefault();e.stopPropagation();const p=$('#k1').value,keep=$('#keep').checked;
+  if(p.length<12){$('#lerr').textContent='Usá al menos 12 caracteres. Una frase de varias palabras sirve.';return}
+  if(p!==$('#k2').value){$('#lerr').textContent='Las dos claves no coinciden.';return}
+  $('#lgo').disabled=true;$('#lerr').textContent='Preparando…';
+  const key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt','decrypt']),rec=await wrap(key,p);
+  K=await unwrap(p,rec,false);rec.check=await seal('check',{ok:1});
+  const {error}=await sb.from('silver_items').insert({user_id:me,id:KID,data:rec});
+  if(error){K=null;$('#lerr').textContent='No pude activar el cifrado. Recargá la página y probá de nuevo.';return}
+  keyRow=rec;if(keep)await idb('readwrite',s=>s.put(K,me)).catch(()=>{});
+  finish().catch(()=>say('No pude terminar de cifrar. Recargá la página para continuar; no se perdió nada.'))}}
+/* cifra lo que ya estaba guardado; si se corta, sigue la próxima vez */
+async function finish(){if(!keyRow.migrated){
+  say('Cifrando lo que ya tenías. No cierres la página…');
+  const rows=[];for(let from=0;;from+=1000){const {data,error}=await sb.from('silver_items').select('id,data').order('id').range(from,from+999);if(error)throw error;rows.push(...data);if(data.length<1000)break}
+  for(const r of rows){if(r.id===KID||r.data.enc)continue;const {error}=await sb.from('silver_items').upsert({user_id:me,id:r.id,data:await seal(r.id,r.data),updated_at:new Date().toISOString()});if(error)throw error}
+  const bk=sb.storage.from('silver'),{data:files,error}=await bk.list(me,{limit:1000});if(error)throw error;
+  let n=0;for(const f of files){say(`Cifrando archivos: ${++n} de ${files.length}. No cierres la página…`);const path=me+'/'+f.name;const got=await bk.download(path);if(got.error)throw got.error;if(await isSealed(got.data))continue;const up=await bk.upload(path,await sealBlob(path,got.data),{upsert:true,contentType:'application/octet-stream'});if(up.error)throw up.error}
+  keyRow={...keyRow,migrated:true};const done=await sb.from('silver_items').upsert({user_id:me,id:KID,data:keyRow});if(done.error)throw done.error}
+ open_()}
 function form(){gate.innerHTML='<form><h2>✦ Silver</h2><label>Correo<input id="lmail" type="email" autocomplete="username" required></label><label>Contraseña<input id="lpass" type="password" autocomplete="current-password" required></label><p id="lerr" role="alert"></p><button class="pri" id="lgo">Entrar</button></form>';
  gate.querySelector('form').onsubmit=async e=>{e.preventDefault();e.stopPropagation();$('#lgo').disabled=true;$('#lerr').textContent='';
   const {data,error}=await sb.auth.signInWithPassword({email:$('#lmail').value.trim(),password:$('#lpass').value});
@@ -133,13 +207,16 @@ const table=()=>sb.from('silver_items');
 let writes=0,busy=0,last=null,listener=null,onErr=null,reading=false;
 async function refresh(){if(reading||busy||!listener)return;reading=true;const mark=writes;
  try{const rows=[];for(let from=0;;from+=1000){const {data,error}=await table().select('id,data').order('id').range(from,from+999);if(error)throw error;rows.push(...data);if(data.length<1000)break}
-  if(mark===writes){const sig=JSON.stringify(rows);document.querySelector('#banner').dataset.off='';if(sig!==last){last=sig;listener({docs:rows.map(r=>({id:r.id,data:()=>r.data})),empty:!rows.length,metadata:{fromCache:false}})}}
+  if(!K&&rows.some(r=>r.id===KID)){try{sessionStorage.removeItem('silver-sin-cifrar')}catch{}location.reload();return}
+  const sig=JSON.stringify(rows),docs=[];
+  if(sig!==last)for(const r of rows){if(r.id===KID)continue;try{const o=await unseal(r.id,r.data);docs.push({id:r.id,data:()=>o});if(K&&!r.data.enc)write(async()=>table().upsert({user_id:me,id:r.id,data:await seal(r.id,o)}))}catch(e){console.warn('No pude descifrar',r.id)}}
+  if(mark===writes){if(sig!==last){last=sig;listener({docs,empty:!docs.length,metadata:{fromCache:false}})}}
   else setTimeout(refresh,1500)}
  catch(e){if(last===null&&onErr)document.querySelector('#banner').innerHTML='<div class="banner">No puedo leer tus datos. Revisá la conexión y que hayas ejecutado setup.sql en Supabase.</div>'}
  finally{reading=false}}
 async function write(fn){writes++;busy++;try{const {error}=await fn();if(error)throw error;last=''}finally{busy--}}
 const col={onSnapshot(n,e){listener=n;onErr=e;refresh()},doc:id=>({
- set:o=>write(()=>table().upsert({user_id:me,id,data:o,updated_at:new Date().toISOString()})),
+ set:o=>write(async()=>table().upsert({user_id:me,id,data:await seal(id,o),updated_at:new Date().toISOString()})),
  delete:()=>write(()=>table().delete().eq('user_id',me).eq('id',id))})};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 setInterval(()=>{if(!document.hidden)refresh()},60000);
@@ -149,10 +226,10 @@ const bucket=()=>sb.storage.from('silver'),cache=new Map();
 // Los archivos grandes se guardan en partes, porque cada objeto tiene un tope de tamaño
 const PART=20*1048576;window.PDF_MAX_MB=200;
 const names=id=>{const m=id.match(/-(\d+)$/);return m?Array.from({length:+m[1]},(_,i)=>me+'/'+id+'.'+i):[me+'/'+id]};
-window.fileBlob=async id=>{const out=[];for(const n of names(id)){const {data,error}=await bucket().download(n);if(error)throw error;out.push(data)}return out.length===1?out[0]:new Blob(out,{type:'application/pdf'})};
+window.fileBlob=async id=>{const out=[];for(const n of names(id)){const {data,error}=await bucket().download(n);if(error)throw error;out.push(await unsealBlob(n,data))}return out.length===1?out[0]:new Blob(out,{type:'application/pdf'})};
 const assets={
  async upload(blob){const n=Math.ceil(blob.size/PART),id=crypto.randomUUID().replaceAll('-','')+(n>1?'-'+n:''),type=blob.type||'application/pdf',paths=names(id);
-  for(let i=0;i<paths.length;i++){const {error}=await bucket().upload(paths[i],n>1?blob.slice(i*PART,(i+1)*PART,type):blob,{contentType:type});if(error){await bucket().remove(paths.slice(0,i));throw error}}return{id}},
+  for(let i=0;i<paths.length;i++){const body=await sealBlob(paths[i],n>1?blob.slice(i*PART,(i+1)*PART,type):blob);const {error}=await bucket().upload(paths[i],body,{contentType:K?'application/octet-stream':type});if(error){await bucket().remove(paths.slice(0,i));throw error}}return{id}},
  async list(){const {data,error}=await bucket().list(me,{limit:1000});if(error)throw error;return{assets:data.map(f=>({id:f.name}))}},
  async delete(id){const {error}=await bucket().remove(names(id));if(error)throw error}};
 async function paint(){for(const im of document.querySelectorAll('img[data-blob]:not([src])')){const id=im.dataset.blob;im.src='data:,';
@@ -163,7 +240,10 @@ new MutationObserver(paint).observe(document.body,{childList:true,subtree:true})
 const downloads={async save({filename,data}){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;document.body.appendChild(a);a.click();a.remove()}};
 window.silverAuth={
  async password(p){const {error}=await sb.auth.updateUser({password:p});return error?.message||''},
- out:()=>sb.auth.signOut()};
+ out:async()=>{await forget();return sb.auth.signOut()},
+ encrypted:()=>!!K,
+ async lock(){await forget();try{sessionStorage.removeItem('silver-sin-cifrar')}catch{}location.reload()},
+ async changeKey(old,nu){try{const key=await unwrap(old,keyRow,true),rec={...keyRow,...await wrap(key,nu)};const {error}=await sb.from('silver_items').upsert({user_id:me,id:KID,data:rec});if(error)return'No se pudo guardar.';keyRow=rec;return''}catch{return'La clave actual no coincide.'}}};
 window.claude={use:async n=>{if(n==='downloads')return downloads;await login;return{db:{collection:()=>col},user:{id:async()=>me},assets}[n]||null}};
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 })();
@@ -173,7 +253,7 @@ if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch((
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-const DEF={name:'Cam',project:'Silver',greet:'Bienvenida de nuevo, {nombre}',c1:'#104F55',c2:'#32746D',c3:'#9EC5AB',mode:'auto',font:'cormorant',pattern:'liso',pat:8,psize:22,art:'astros',banner:'',tz:'America/Argentina/Buenos_Aires',lang:'es-AR',cur:'ARS',hidden:{}};
+const DEF={name:'Cam',project:'Silver',greet:'Bienvenida de nuevo, {nombre}',c1:'#104F55',c2:'#32746D',c3:'#9EC5AB',mode:'auto',careerName:'Carrera IT',careerSub:'Camino a Analista de Sistemas',font:'cormorant',pattern:'liso',pat:8,psize:22,art:'astros',banner:'',tz:'America/Argentina/Buenos_Aires',lang:'es-AR',cur:'ARS',hidden:{}};
 const FONTS={cormorant:["'Cormorant Garamond',serif","'Figtree',sans-serif",'Academia (Cormorant)'],cinzel:["'Cinzel',serif","'Nunito Sans',sans-serif",'Celestial (Cinzel)'],space:["'Space Grotesk',sans-serif","'Inter',sans-serif",'Minimal (Space Grotesk)'],garamond:["'EB Garamond',serif","'EB Garamond',serif",'Libro antiguo (Garamond)']};
 const items=new Map();
 let db=null,col=null,assets=null,dl=null,mode='loading';
@@ -196,6 +276,9 @@ const pct=(a,b)=>b?Math.min(100,Math.round(a/b*100)):0;
 const bar=p=>`<div class="bar" role="img" aria-label="${p}%"><i style="width:${p}%"></i></div>`;
 
 /* ---------- esquemas: [clave,etiqueta,tipo,opciones] ---------- */
+const DFONTS={caveat:['Manuscrita',"'Caveat',cursive"],serif:['Clásica',"'EB Garamond',serif"],dancing:['Cursiva',"'Dancing Script',cursive"],sans:['Simple',"'Figtree',sans-serif"],mono:['Máquina de escribir',"'Courier Prime',monospace"]};
+const BASEMOODS=[['Tranquila','☾','#7FA8B8'],['Feliz','☼','#D9A93F'],['Con energía','✦','#5FA884'],['Cansada','☁','#8E8BA8'],['Triste','❍','#5C79A8'],['Estresada','✺','#B8646F']];
+const moods=()=>[...BASEMOODS.map(([title,symbol,color])=>({title,symbol,color})),...all('mood')];
 const PRIO=['Alta','Media','Baja'],REC=['No se repite','Diaria','Semanal','Mensual','Anual'];
 const ref=t=>()=>[['','Sin asignar'],...all(t).map(x=>[x.id,x.title])];
 const SC={
@@ -223,10 +306,11 @@ debt:['Deuda o cuotas',[['title','Concepto','text*'],['amount','Valor de cada cu
 saving:['Meta de ahorro',[['title','Para qué','text*'],['goal','Objetivo','number*'],['amount','Ahorrado','number'],['date','Fecha objetivo','date']]],
 payment:['Vencimiento de pago',[['title','Pago','text*'],['amount','Monto','number'],['date','Vence','date*'],['recur','Repetición','select',REC],['done','Pagado','check']]],
 goal:['Meta o deseo',[['title','Qué querés lograr','text*'],['kind','Tipo','select',['Objetivo personal','Viaje','Compra deseada','Proyecto','Vision board']],['term','Plazo','select',['Corto','Mediano','Largo']],['progress','Avance (%)','number'],['date','Fecha objetivo','date'],['link','Enlace (https)','url'],['img','Imagen','image'],['desc','Detalle','textarea']]],
-memory:['Recuerdo o foto',[['title','Título','text*'],['date','Fecha','date'],['img','Foto','image'],['desc','Qué pasó','textarea']]],
+memory:['Recuerdo o foto',[['title','Título','text*'],['album','Álbum (ej.: Viajes, Familia)','text'],['date','Fecha','date'],['img','Foto','image'],['desc','Qué pasó','textarea']]],
 letter:['Carta o mensaje',[['title','Título','text*'],['who','De o para','text'],['date','Fecha','date'],['desc','Mensaje','textarea*']]],
 special:['Fecha especial',[['title','Nombre','text*'],['kind','Tipo','select',['Cumpleaños','Aniversario','Cuenta regresiva','Otra']],['date','Fecha','date*'],['count','Mostrar en el inicio','check']]],
-diary:['Entrada del diario',[['date','Fecha','date*'],['title','Título','text*'],['mood','Ánimo','select',['Tranquila','Feliz','Con energía','Cansada','Triste','Estresada']],['desc','Hoy…','textarea']]],
+diary:['Entrada del diario',[['date','Fecha','date*'],['title','Título','text*'],['mood','Ánimo','select',()=>moods().map(m=>[m.title,(m.symbol+' '+m.title).trim()])],['desc','Hoy…','textarea'],['img','Foto','image'],['font','Letra','select',()=>Object.entries(DFONTS).map(([k,v])=>[k,v[0]])],['size','Tamaño','select',[['16','Normal'],['14','Chica'],['20','Grande'],['26','Muy grande']]],['paper','Color de la hoja','color','#FFFDF7'],['ink','Color del texto','color','#1F2A2C'],['lines','Hoja con renglones','check'],['stickers','Adornos','multi',['✦','✧','★','☾','☼','♡','❀','♪','☁','✿','⚘','∞']]]],
+mood:['Estado de ánimo',[['title','Nombre','text*'],['symbol','Símbolo o emoji','text'],['color','Color','color','#32746D']]],
 book:['Libro',[['title','Título','text*'],['author','Autor/a','text'],['shelf','Estante o género','text'],['status','Estado','select',['Por leer','Leyendo','Leído']],['file','Archivo PDF (hasta 200 MB)','pdf'],['pages','Páginas totales','number'],['page','Página actual','number'],['rating','Puntaje','select',[['','Sin puntaje'],['5','★★★★★'],['4','★★★★'],['3','★★★'],['2','★★'],['1','★']]],['finished','Fecha en que lo terminaste','date'],['review','Reseña','textarea']]],
 quote:['Cita',[['title','La cita','textarea*'],['book','Libro','select',ref('book')],['source','De dónde viene (si no es de tu biblioteca)','text'],['page','Página','number'],['desc','Por qué te gustó','textarea']]],
 pnote:['Nota de página',[['title','Nota','textarea*'],['book','Libro','select',ref('book')],['page','Página','number']]],
@@ -280,11 +364,24 @@ function applyTheme(){const s=S(),b=document.body,r=b.style,f=FONTS[s.font]||FON
  r.setProperty('--on2',lum(hex(s.c2,DEF.c2))>.55?'#10282B':'#fff');
  r.setProperty('--disp',f[0]);r.setProperty('--body',f[1]);r.setProperty('--pat',(+s.pat||0)+'%');r.setProperty('--psize',(+s.psize||22)+'px');
  b.dataset.pattern=s.pattern;
+ r.backgroundImage=r.backgroundSize='';
  const t=document.documentElement.dataset.theme;
  b.dataset.mode=s.mode!=='auto'?s.mode:(t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+ paintBg(s);
  document.title=s.project}
 matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',applyTheme);
 new MutationObserver(applyTheme).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+
+function paintBg(s){const b=document.body,c=hex(b.dataset.mode==='dark'?s.c3:s.c1,'#104F55'),o=Math.min(.6,(+s.pat||8)/50),n=+s.psize||22;
+ const svg=(w,body)=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${w}' viewBox='0 0 120 120'>${body}</svg>`)}")`;
+ const st=(x,y,r)=>`<path d='M${x} ${y-r}Q${x} ${y} ${x+r} ${y}Q${x} ${y} ${x} ${y+r}Q${x} ${y} ${x-r} ${y}Q${x} ${y} ${x} ${y-r}Z'/>`;
+ const P={stars:`<g fill='${c}' opacity='${o}'>${st(20,24,8)+st(84,48,5)+st(48,92,6)+st(106,104,3)+st(96,12,3)}</g>`,
+  constel:`<g stroke='${c}' fill='${c}' opacity='${o}'><path d='M14 30L42 18L60 46L92 38M30 100L52 82L86 96' fill='none'/><circle cx='14' cy='30' r='2.5'/><circle cx='42' cy='18' r='2'/><circle cx='60' cy='46' r='3'/><circle cx='92' cy='38' r='2'/><circle cx='30' cy='100' r='2'/><circle cx='52' cy='82' r='3'/><circle cx='86' cy='96' r='2'/></g>`,
+  moons:`<g fill='none' stroke='${c}' stroke-width='1.5' opacity='${o}'><path d='M30 18a14 14 0 1 0 12 22a18 18 0 0 1-12-22z'/><circle cx='86' cy='84' r='11'/><ellipse cx='86' cy='84' rx='21' ry='5' transform='rotate(-20 86 84)'/></g><g fill='${c}' opacity='${o}'>${st(92,26,6)+st(28,92,5)}</g>`};
+ if(P[s.pattern]){b.style.backgroundImage=svg(n*7,P[s.pattern])}
+ else if(s.pattern==='lines'){b.style.backgroundImage=`repeating-linear-gradient(transparent 0 ${n-1}px,color-mix(in srgb,var(--ink) ${+s.pat}%,transparent) ${n-1}px ${n}px)`}
+ else if(s.pattern==='paper'){b.style.backgroundImage=`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='220' height='220' filter='url(#f)' opacity='${Math.min(.5,o)}'/></svg>`)}")`}
+ else if(s.pattern==='nebula'){const k=Math.min(70,+s.pat*3);b.style.backgroundImage=`radial-gradient(at 15% 10%,color-mix(in srgb,var(--c3) ${k}%,transparent),transparent 45%),radial-gradient(at 85% 35%,color-mix(in srgb,var(--c2) ${k*.7}%,transparent),transparent 45%),radial-gradient(at 40% 95%,color-mix(in srgb,var(--c1) ${k*.6}%,transparent),transparent 50%)`;b.style.backgroundAttachment='fixed'}}
 
 /* ---------- agenda unificada ---------- */
 function occurs(x,d){if(!x.date||d<x.date)return false;if(x.until&&d>x.until)return false;const r=x.recur,a=D(x.date),b=D(d),n=diff(x.date,d),iv=+x.interval||1;
@@ -335,7 +432,7 @@ const list=(type,sub,msg,filter=()=>true,sort=(a,b)=>(a.date||'9').localeCompare
 const nm=id=>esc(items.get(id)?.title||'');
 const join=(...a)=>a.filter(Boolean).join(' · ');
 const chips=(key,opts)=>`<div class="chips">${opts.map(([v,l])=>btn('tab',l,`data-key="${key}" data-v="${v}" aria-pressed="${ui[key]===v}"`)).join('')}</div>`;
-const ui={tasks:'hoy',calv:'mes',cur:null,career:'proyectos',school:'materias',money:'',read:'biblioteca',shelf:'',status:'',personal:'diario'};
+const ui={tasks:'hoy',calv:'mes',cur:null,career:'proyectos',school:'materias',money:'',album:'',read:'biblioteca',shelf:'',status:'',personal:'diario'};
 const eRow=e=>row(e,join(e.kind,e.time),{color:e.color,done:e.done});
 
 /* ---------- arte ---------- */
@@ -403,7 +500,7 @@ carrera(){const k=ui.career;let b='';
  else if(k==='calc'){const f=(id,l,v='')=>`<label>${l}<input id="${id}" data-a="calc" type="number" step="any" value="${v}"></label>`;
   b=card('Estimación PERT',f('pO','Optimista (horas)')+f('pM','Más probable')+f('pP','Pesimista')+'<p id="rPert" class="big"></p>')+card('Puntos de caso de uso',`<p class="mute">Cantidad de actores y casos de uso por complejidad.</p>${f('uAs','Actores simples')}${f('uAm','Actores medios')}${f('uAc','Actores complejos')}${f('uUs','Casos simples')}${f('uUm','Casos medios')}${f('uUc','Casos complejos')}${f('uT','Factor técnico',1)}${f('uE','Factor de entorno',1)}${f('uH','Horas por punto',20)}<p id="rUcp"></p>`)+card('Priorización RICE',f('rR','Alcance (personas)')+f('rI','Impacto (0,25 a 3)')+f('rC','Confianza (%)',80)+f('rE','Esfuerzo (persona-mes)')+'<p id="rRice" class="big"></p>')+card('Disponibilidad (SLA)',f('sla','Disponibilidad (%)',99.9)+'<p id="rSla"></p>')}
  else b=card('Mis checklists',all('check').map(c=>{const ln=String(c.lines).split('\n').filter(x=>x.trim()),n=ln.filter((_,i)=>c.ticks?.[i]).length;return row(c,`${n}/${ln.length}`,{extra:bar(pct(n,ln.length))+ln.map((l,i)=>`<label class="ck"><input type="checkbox" data-a="tick" data-id="${c.id}" data-i="${i}" ${c.ticks?.[i]?'checked':''}>${esc(l)}</label>`).join('')})}).join('')||empty('Creá una o usá una plantilla.'),addBtn('check'))+card('Plantillas de analista',Object.keys(TPL).map(n=>`<div class="row"><div class="t">${n}</div>${btn('tpl','Usar',`data-n="${n}"`)}</div>`).join(''));
- return title('Carrera IT','Camino a Analista de Sistemas',btn('report','Exportar reporte'))+chips('career',[['proyectos','Proyectos'],['gestion','Contactos y documentos'],['calc','Calculadoras'],['check','Checklists']])+'<div class="grid">'+b+'</div>'},
+ return title(esc(S().careerName),esc(S().careerSub),btn('report','Exportar reporte'))+chips('career',[['proyectos','Proyectos'],['gestion','Contactos y documentos'],['calc','Calculadoras'],['check','Checklists']])+'<div class="grid">'+b+'</div>'},
 
 academico(){const k=ui.school,g=all('grade'),subs=all('subject'),ap=subs.filter(s=>s.status==='Aprobada').length;
  const avg=a=>a.length?(sum(a,x=>x.score)/a.length).toFixed(2):'–';let b='';
@@ -452,26 +549,42 @@ finanzas(){const mo=ui.money||today().slice(0,7),tx=all('tx').filter(x=>x.date?.
 metas(){return title('Metas y wishlist','Tu vision board: viajes, compras, proyectos y objetivos',addBtn('goal','Meta'))+['Corto','Mediano','Largo'].map(t=>{const a=all('goal').filter(x=>x.term===t);return a.length?`<h2>${t} plazo</h2><div class="grid" style="margin-top:8px">${a.map(x=>card(esc(x.title),img(x.img)+`<p class="mute">${join(x.kind,fmt(x.date,{dateStyle:'medium'}),ext(x.link,'Ver'))}</p>${bar(pct(+x.progress,100))}<p>${+x.progress>=100?'✦ Cumplida':(+x.progress||0)+'%'} </p><p>${esc(x.desc)}</p>`,editBtn(x))).join('')}</div>`:''}).join('')+(all('goal').length?'':card('Todavía en blanco',empty('Agregá algo que quieras lograr, visitar o tener, con una imagen si querés.')))},
 
 personal(){const k=ui.personal;let b;
- if(k==='diario')b=card('Diario',list('diary',x=>join(fmt(x.date,{dateStyle:'long'}),x.mood)+`<br>${esc(x.desc).replaceAll('\n','<br>')}`,'Tu primera página está en blanco.',undefined,(a,b)=>b.date.localeCompare(a.date)),addBtn('diary','Entrada',JSON.stringify({date:today()})));
- else if(k==='recuerdos'){const a=all('memory');b=a.map(x=>card(esc(x.title),img(x.img)+`<p class="mute">${fmt(x.date,{dateStyle:'long'})}</p><p>${esc(x.desc)}</p>`,editBtn(x))).join('')+card('Guardar un recuerdo',empty('Fotos y momentos que quieras conservar.'),addBtn('memory','Recuerdo'))}
+ if(k==='diario'){const es=all('diary').sort((a,c)=>c.date.localeCompare(a.date));
+  b=es.map(x=>{const m=moods().find(m=>m.title===x.mood),fo=(DFONTS[x.font]||DFONTS.caveat)[1],size=+x.size||16;
+   return`<article class="page ${x.lines?'ruled':''}" style="background-color:${hex(x.paper,'#FFFDF7')};color:${hex(x.ink,'#1F2A2C')};font-family:${fo};font-size:${size}px"><header><small>${fmt(x.date,{dateStyle:'full'})}</small>${editBtn(x)}</header>${m?`<span class="mood" style="border-color:${hex(m.color,'#32746D')}">${esc(m.symbol)} ${esc(m.title)}</span>`:''}<h3>${esc(x.title)}</h3>${img(x.img)}<p>${esc(x.desc)}</p><div class="stick">${esc(x.stickers)}</div></article>`}).join('')||card('Diario',empty('Tu primera página está en blanco.'));
+  b+=card('Mis estados de ánimo',list('mood',x=>esc(x.symbol),'Sumá los tuyos, con símbolo y color.',undefined,undefined,x=>({color:x.color})),addBtn('mood','Ánimo'));
+  return head()+addBtn('diary','Entrada',JSON.stringify({date:today(),font:'caveat',size:'20',lines:true}))+'<div class="grid" style="margin-top:12px">'+b+'</div>'}
+ else if(k==='recuerdos'){const v=['polaroid','timeline','albums'].includes(S().memView)?S().memView:'polaroid';
+  const ms=all('memory').sort((a,c)=>(c.date||'').localeCompare(a.date||'')),alb=x=>x.album||'Sin álbum';
+  const pic=(x,i)=>`<figure class="polaroid" style="--tilt:${[-2.2,1.6,-.8,2.4,-1.4][i%5]}deg"><button type="button" data-a="photo" data-id="${x.id}" aria-label="Ver ${esc(x.title)}">${img(x.img)||'<span class="nophoto">✦</span>'}</button><figcaption><b>${esc(x.title)}</b><small>${fmt(x.date,{dateStyle:'medium'})}</small></figcaption></figure>`;
+  let inner;
+  if(!ms.length)inner=card('Guardá tu primer recuerdo',empty('Fotos y momentos que quieras conservar.'));
+  else if(v==='polaroid')inner='<div class="wall">'+ms.map(pic).join('')+'</div>';
+  else if(v==='timeline')inner='<ol class="timeline">'+ms.map((x,i)=>`<li>${pic(x,i)}${x.desc?`<p>${esc(x.desc)}</p>`:''}</li>`).join('')+'</ol>';
+  else{const names=[...new Set(ms.map(alb))].sort();
+   inner=ui.album&&names.includes(ui.album)?`<div class="head">${btn('tab','← Todos los álbumes','data-key="album" data-v=""')}<h2>${esc(ui.album)}</h2></div><div class="wall">${ms.filter(x=>alb(x)===ui.album).map(pic).join('')}</div>`
+    :'<div class="albums">'+names.map(n=>{const g=ms.filter(x=>alb(x)===n),cover=g.find(x=>x.img);return`<button type="button" class="album" data-a="tab" data-key="album" data-v="${esc(n)}">${img(cover?.img)||'<span class="nophoto">✦</span>'}<b>${esc(n)}</b><small>${g.length} ${g.length===1?'recuerdo':'recuerdos'}</small></button>`}).join('')+'</div>'}
+  return head()+`<div class="chips">${[['polaroid','Polaroids'],['timeline','Línea de tiempo'],['albums','Álbumes']].map(([m,l])=>btn('memview',l,`data-v="${m}" aria-pressed="${v===m}"`)).join('')}${addBtn('memory','Recuerdo',JSON.stringify({date:today(),album:ui.album||''}))}</div>`+inner}
  else if(k==='cartas')b=card('Cartas y mensajes',list('letter',x=>join(esc(x.who),fmt(x.date,{dateStyle:'medium'}))+`<br>${esc(x.desc).replaceAll('\n','<br>')}`,'Guardá acá los mensajes especiales.'),addBtn('letter'));
  else b=card('Cumpleaños, aniversarios y fechas',list('special',x=>join(x.kind,fmt(x.date,{dateStyle:'long'}),x.count&&'en el inicio'),'Sin fechas guardadas.'),addBtn('special','Fecha'));
- return title('Espacio personal','Solo para vos')+chips('personal',[['diario','Diario'],['recuerdos','Recuerdos'],['cartas','Cartas'],['fechas','Fechas']])+'<div class="grid">'+b+'</div>'},
+ return head()+'<div class="grid">'+b+'</div>';
+ function head(){return title('Espacio personal','Solo para vos')+chips('personal',[['diario','Diario'],['recuerdos','Recuerdos'],['cartas','Cartas'],['fechas','Fechas']])}},
 
 correo(){return title('Correo','Seguimientos sin darle a la app acceso a tu casilla')+`<div class="grid">${card('Abrir mi correo',`<div class="chips"><a class="btn" target="_blank" rel="noopener noreferrer" href="https://mail.google.com/">Gmail</a><a class="btn" target="_blank" rel="noopener noreferrer" href="https://outlook.live.com/mail/">Outlook</a></div><p>La lectura de correos desde Silver <b>todavía no está implementada</b>. Hoy la app no puede leer, enviar, borrar ni modificar ningún correo.</p>`)}${card('Seguimientos',list('mail',x=>join(esc(x.who),x.status,fmt(x.date)),'Anotá los correos que no querés olvidar.'),addBtn('mail'))}</div>`},
 
 ajustes(){const s=S();const f=(k,l,type,opts)=>`<label>${l}${type==='select'?`<select id="s_${k}" data-a="set" data-k="${k}">${opts.map(([v,n])=>`<option value="${v}" ${String(s[k])===v?'selected':''}>${n}</option>`).join('')}</select>`:`<input id="s_${k}" data-a="set" data-k="${k}" type="${type}" value="${esc(s[k])}" ${opts||''}>`}</label>`;
  return title('Apariencia y datos','Los cambios se guardan solos')+`<div class="grid">
- ${card('Identidad',f('name','Tu nombre','text')+f('project','Nombre del proyecto','text')+f('greet','Frase de bienvenida ({nombre} pone tu nombre)','text'))}
+ ${card('Identidad',f('name','Tu nombre','text')+f('project','Nombre del proyecto','text')+f('greet','Frase de bienvenida ({nombre} pone tu nombre)','text')+f('careerName','Nombre de la sección profesional','text')+f('careerSub','Subtítulo de esa sección','text'))}
  ${card('Colores y letras',f('c1','Color profundo','color')+f('c2','Color principal','color')+f('c3','Color suave','color')+f('mode','Modo','select',[['auto','Automático'],['light','Claro'],['dark','Oscuro']])+f('font','Tipografía','select',Object.entries(FONTS).map(([k,v])=>[k,v[2]]))+btn('resetcolors','Volver a mi paleta original'))}
  ${card('Mis temas',`<p class="mute">Elegí los tres colores en Colores y letras, ponele un nombre y guardalos.</p><label>Nombre del tema<input id="themeName" maxlength="40"></label>${btn('saveTheme','Guardar paleta actual','','pri')}`+((s.themes||[]).map((t,i)=>`<div class="row"><span class="sw">${['c1','c2','c3'].map(k=>`<i style="background:${hex(t[k],DEF[k])}"></i>`).join('')}</span><div class="t"><b>${esc(t.name)}</b></div>${btn('useTheme','Usar',`data-i="${i}"`)}${btn('delTheme','Quitar',`data-i="${i}"`,'ghost')}</div>`).join('')||empty('Todavía no guardaste ninguno.')))}
- ${card('Fondo e ilustraciones',f('pattern','Fondo','select',[['liso','Liso'],['dots','Punteado'],['grid','Cuadriculado']])+f('pat','Intensidad del patrón','range','min="2" max="25"')+f('psize','Tamaño del patrón','range','min="12" max="48"')+f('art','Ilustración del inicio','select',[['astros','Planetas y estrellas'],['estrellas','Solo estrellas'],['propia','Mi imagen'],['ninguna','Ninguna']])+`<label>Subir mi imagen<input type="file" accept="image/*" data-a="banner"></label>`)}
+ ${card('Fondo e ilustraciones',f('pattern','Fondo','select',[['liso','Liso'],['dots','Punteado'],['grid','Cuadriculado'],['lines','Renglones'],['paper','Papel texturado'],['stars','Estrellas'],['constel','Constelaciones'],['moons','Lunas y planetas'],['nebula','Nebulosa']])+f('pat','Intensidad del patrón','range','min="2" max="25"')+f('psize','Tamaño del patrón','range','min="12" max="48"')+f('art','Ilustración del inicio','select',[['astros','Planetas y estrellas'],['estrellas','Solo estrellas'],['propia','Mi imagen'],['ninguna','Ninguna']])+`<label>Subir mi imagen<input type="file" accept="image/*" data-a="banner"></label>`)}
  ${card('Región',f('tz','Zona horaria','select',['America/Argentina/Buenos_Aires','America/Montevideo','America/Santiago','America/Bogota','America/Mexico_City','America/New_York','Europe/Madrid','Europe/London','Asia/Tokyo'].map(z=>[z,z.split('/').pop().replace('_',' ')]))+f('lang','Formato e idioma de fechas','select',[['es-AR','Español'],['en-US','Inglés'],['pt-BR','Portugués'],['fr-FR','Francés']])+f('cur','Moneda','select',[['ARS','Peso argentino'],['USD','Dólar'],['EUR','Euro']])+'<p class="mute">Los textos de la app están en español.</p>')}
- ${card('Módulos visibles',NAV.flatMap(n=>n[1]).filter(p=>!['inicio','ajustes'].includes(p[0])).map(([k,,n])=>`<label class="ck"><input type="checkbox" data-a="module" data-k="${k}" ${s.hidden[k]?'':'checked'}>${n}</label>`).join(''))}
+ ${card('Módulos visibles',NAV.flatMap(n=>n[1]).filter(p=>!['inicio','ajustes'].includes(p[0])).map(([k,,n])=>`<label class="ck"><input type="checkbox" data-a="module" data-k="${k}" ${s.hidden[k]?'':'checked'}>${k==='carrera'?esc(s.careerName):n}</label>`).join(''))}
  ${card('Tu cuenta',`<label>Contraseña nueva (8 caracteres o más)<input id="newpass" type="password" autocomplete="new-password"></label><div class="chips">${btn('pass','Cambiar contraseña')}${btn('logout','Cerrar sesión')}</div>`)}
+ ${card('Cifrado',window.silverAuth.encrypted()?`<p>✦ Activado. Tus registros y archivos se cifran en este dispositivo antes de guardarse.</p><label>Clave secreta actual<input id="oldkey" type="password" autocomplete="off"></label><label>Clave nueva (12 o más)<input id="newkey" type="password" autocomplete="off"></label><div class="chips">${btn('changekey','Cambiar clave')}${btn('lock','Bloquear ahora')}</div><p class="mute">El respaldo que exportás no va cifrado: guardalo en un lugar seguro.</p>`:`<p>Todavía no está activado.</p>${btn('lock','Activar cifrado','','pri')}`)}
  ${card('Respaldo y privacidad',`<div class="chips">${btn('backup','Exportar respaldo')}<label class="btn">Importar respaldo<input type="file" accept=".json,application/json" data-a="restore" hidden></label></div>
  <p><b>Dónde se guarda:</b> en tu proyecto de Supabase.</p>
- <p><b>Quién lo ve:</b> las reglas de la base solo dejan que tu usuario lea lo suyo. Quien administre el proyecto de Supabase (vos) puede verlo todo. No es cifrado de extremo a extremo: no guardes contraseñas, claves ni datos bancarios.</p>
+ <p><b>Quién lo ve:</b> las reglas de la base solo dejan que tu usuario lea lo suyo. Quien administre el proyecto de Supabase (vos) puede verlo todo. Con el cifrado activado, en Supabase solo se ve información ilegible (sí cuántos registros hay, su tamaño y cuándo cambiaron). Aun así, no guardes contraseñas ni datos bancarios.</p>
  <p class="mute">El respaldo incluye tus registros y preferencias, no las imágenes ni los PDF. Importar agrega y actualiza, sin borrar nada.</p>
  <label>Para borrar todos tus registros e imágenes escribí BORRAR<input id="wipe" autocomplete="off"></label>${btn('wipe','Borrar todo')}`)}
  </div>`}
@@ -482,7 +595,7 @@ const TPL={'Relevamiento de requisitos':['Identificar interesados','Preparar pre
 
 /* ---------- render ---------- */
 function render(){const s=S();let r=route();if(s.hidden[r]&&!['inicio','ajustes'].includes(r))r='inicio';
- $('#side').innerHTML=`<div class="brand">✦<span class="lbl">${esc(s.project)}</span></div>`+NAV.map(([g,l])=>{const v=l.filter(p=>!s.hidden[p[0]]);return v.length?`<details data-g="${g}" ${ui['closed'+g]?'':'open'}><summary>${g}</summary>${v.map(([k,i,n])=>`<a href="#${k}" title="${n}" ${k===r?'aria-current="page"':''}><span>${i}</span><span class="lbl">${n}</span></a>`).join('')}</details>`:''}).join('');
+ $('#side').innerHTML=`<div class="brand">✦<span class="lbl">${esc(s.project)}</span></div>`+NAV.map(([g,l])=>{const v=l.filter(p=>!s.hidden[p[0]]);return v.length?`<details data-g="${g}" ${ui['closed'+g]?'':'open'}><summary>${g}</summary>${v.map(([k,i,n])=>`<a href="#${k}" title="${n}" ${k===r?'aria-current="page"':''}><span>${i}</span><span class="lbl">${k==='carrera'?esc(s.careerName):n}</span></a>`).join('')}</details>`:''}).join('');
  document.querySelectorAll('#side details').forEach(d=>d.ontoggle=()=>ui['closed'+d.dataset.g]=!d.open);
  $('#bell').textContent='☾ '+(mode==='loading'?0:notifs().length);
  const keep={};document.querySelectorAll('#view :is(input,textarea)[id]:not([type=file]):not([type=checkbox]):not([data-a=set])').forEach(e=>keep[e.id]=e.value);
@@ -508,10 +621,11 @@ function openForm(type,obj){const [name,fields]=SC[type];form={type,obj:{...obj}
  const parts=fields.map(([k,l,t,o])=>{const req=t.endsWith('*'),ty=t.replace('*',''),val=obj[k]??'',a=`id="f_${k}" name="${k}" ${req?'required':''}`;
   if(ty==='textarea')return`<label>${l}<textarea ${a}>${esc(val)}</textarea></label>`;
   if(ty==='select'){const opts=(typeof o==='function'?o():o).map(x=>Array.isArray(x)?x:[x,x]);return`<label>${l}<select ${a}>${opts.map(([v,n])=>`<option value="${esc(v)}" ${String(val)===v?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`}
+  if(ty==='multi')return`<fieldset class="multi" id="f_${k}"><legend>${l}</legend>${o.map(v=>`<label><input type="checkbox" value="${v}" ${String(val).includes(v)?'checked':''}>${v}</label>`).join('')}</fieldset>`;
   if(ty==='check')return`<label class="ck"><input type="checkbox" ${a} ${val?'checked':''}>${l}</label>`;
   if(ty==='pdf')return`<label>${l}${val?'<small>Ya hay un PDF cargado. Elegí otro solo para reemplazarlo.</small>':''}<input type="file" id="f_${k}" accept="application/pdf,.pdf" ${assets?'':'disabled'}></label>${assets?'':'<p class="mute">Los PDF solo se pueden subir desde la versión publicada con tu cuenta.</p>'}`;
   if(ty==='image')return`<label>${l}${img(val)}<input type="file" id="f_${k}" accept="image/*" ${assets?'':'disabled'}></label>${assets?'':'<p class="mute">Las imágenes solo se pueden subir desde la versión publicada con tu cuenta.</p>'}`;
-  return`<label>${l}<input ${a} type="${ty}" ${ty==='number'?'step="any" min="0"':''} value="${esc(ty==='color'?hex(val,'#32746D'):val)}" ${ty==='url'?'placeholder="https://"':''}></label>`});
+  return`<label>${l}<input ${a} type="${ty}" ${ty==='number'?'step="any" min="0"':''} value="${esc(ty==='color'?hex(val,o||'#32746D'):val)}" ${ty==='url'?'placeholder="https://"':''}></label>`});
  const h=parts.filter((_,i)=>!extra.includes(fields[i][0])).join('')+(extra.length&&obj.id?`<details><summary>Más datos (opcional): páginas, puntaje y reseña</summary>${parts.filter((_,i)=>extra.includes(fields[i][0])).join('')}</details>`:'');
  $('#modal').innerHTML=`<div role="dialog" aria-modal="true" aria-label="${name}"><form id="form"><h2>${obj.id?'Editar':'Nuevo'}: ${name}</h2>${h}<p id="ferr" style="color:var(--bad)"></p><div class="chips"><button class="pri" type="submit" id="fsave">Guardar</button>${btn('close','Cancelar')}${obj.id&&type!=='budget'&&type!=='rgoal'?btn('del','Eliminar','','ghost'):''}</div></form></div>`;
  $('#modal').hidden=false;$('#form input,#form textarea,#form select')?.focus()}
@@ -521,6 +635,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();if(!form)return;
  for(const [k,,t] of SC[type][1]){const el=document.getElementById('f_'+k),ty=t.replace('*','');if(!el&&ty!=='image'&&ty!=='pdf')continue;
   if(ty==='image'){if(el?.files[0]){$('#fsave').disabled=true;try{o[k]=await upload(el.files[0])}catch{err.textContent='No pude subir esa imagen. Probá con un JPG o PNG.';$('#fsave').disabled=false;return}}}
   else if(ty==='pdf'){const f=el?.files[0];if(f){const max=window.PDF_MAX_MB||32;if(f.size>max*1048576){err.textContent='Ese PDF pesa más de '+max+' MB. Probá comprimirlo o dividirlo.';return}$('#fsave').disabled=true;err.textContent='Subiendo el PDF…';try{o[k]=(await assets.upload(f,{type:'application/pdf'})).id;err.textContent='';o.pages='';o.page=1;o.newFile=true}catch{err.textContent='No pude subir el PDF. Puede que no quede espacio; probá de nuevo.';$('#fsave').disabled=false;return}}}
+  else if(ty==='multi')o[k]=[...el.querySelectorAll('input:checked')].map(i=>i.value).join(' ');
   else o[k]=ty==='check'?el.checked:ty==='number'?(el.value===''?'':+el.value):el.value.trim();
   if(t.endsWith('*')&&(o[k]===''||o[k]===undefined)){err.textContent='Completá los campos obligatorios.';return}
   if(ty==='url'&&o[k]&&!safe(o[k])){err.textContent='El enlace tiene que empezar con https://';return}}
@@ -578,7 +693,7 @@ const script=src=>new Promise((ok,no)=>{const e=document.createElement('script')
 function loadPdfJs(){const u='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';return pdfReady||(pdfReady=script(u+'pdf.min.js').then(()=>script(u+'pdf.worker.min.js')).then(()=>{pdfjsLib.GlobalWorkerOptions.workerSrc=u+'pdf.worker.min.js'}).catch(e=>{pdfReady=null;throw e}))}
 async function openBook(id,page){const b=items.get(id);if(!b?.file){toast('Ese libro no tiene PDF.');return}
  const el=$('#reader');el.hidden=false;document.body.style.overflow='hidden';
- el.innerHTML=`<div class="rbar">${btn('rclose','← Volver')}<b>${esc(b.title)}</b></div><div class="rbar">${btn('rprev','‹','aria-label="Página anterior"')}<input id="rpage" type="number" min="1" aria-label="Página"><span id="rtot"></span>${btn('rnext','›','aria-label="Página siguiente"')}${btn('rzoom','−','data-n="-1" aria-label="Achicar"')}${btn('rzoom','+','data-n="1" aria-label="Agrandar"')}</div><div class="rbar">${Object.entries(COLORS).map(([n,c])=>btn('swatch','',`data-v="${c}" aria-label="${n}" title="${n}" style="background:${c}"`,'swb')).join('')}<input id="rcolor" type="color" value="${hex(ui.hl,'#F4D35E')}" aria-label="Color de resaltado, o elegí otro" title="Otro color">${btn('rhl','Resaltar')}${btn('rquote','Citar')}${btn('rnote','Nota')}${btn('rmark','Marcador')}</div><div id="rscroll"><div id="rpagebox"><p>Abriendo el libro…</p></div><div id="rmarks"></div></div>`;
+ el.innerHTML=`<div class="rbar">${btn('rclose','← Volver')}<b>${esc(b.title)}</b></div><div class="rbar">${btn('rprev','‹','aria-label="Página anterior"')}<input id="rpage" type="number" min="1" aria-label="Página"><span id="rtot"></span>${btn('rnext','›','aria-label="Página siguiente"')}${btn('rzoom','−','data-n="-1" aria-label="Achicar"')}${btn('rzoom','+','data-n="1" aria-label="Agrandar"')}</div><div class="rbar">${Object.entries(COLORS).map(([n,c])=>btn('swatch','',`data-v="${c}" aria-label="${n}" title="${n}" style="background:${c}"`,'swb')).join('')}<input id="rcolor" type="color" value="${hex(ui.hl,'#F4D35E')}" aria-label="Color de resaltado, o elegí otro" title="Otro color">${btn('rhl','Resaltar')}${btn('rquote','Citar')}${btn('rnote','Nota')}${btn('rmark','Marcador')}${btn('rside','☰ Marcas','aria-expanded="false"')}</div><div id="rbody"><div id="rscroll"><div id="rpagebox"><p>Abriendo el libro…</p></div></div><aside id="rmarks" aria-label="Marcas de este libro"></aside></div>`;
  const me=rd={id,page:page||+b.page||1,zoom:1,doc:null,n:0};
  try{await loadPdfJs();const file=await window.fileBlob(b.file);const doc=await pdfjsLib.getDocument({data:await file.arrayBuffer(),isEvalSupported:false}).promise;if(rd!==me)return;
   me.doc=doc;me.page=Math.min(Math.max(1,me.page),doc.numPages);if(+items.get(id)?.pages!==doc.numPages)patch(id,{pages:doc.numPages});await drawPage()}
@@ -596,14 +711,14 @@ async function drawPage(){const me=rd;if(!me?.doc)return;const n=++me.n;picked=n
 function readerMarks(){if(!rd||!$('#rmarks'))return;const mine=t=>all(t).filter(x=>x.book===rd.id);
  const hl=document.querySelector('#rpagebox .hls');if(hl)hl.innerHTML=mine('hl').filter(x=>+x.page===rd.page).flatMap(x=>(x.rects||[]).map(r=>`<i style="left:${+r.x*100}%;top:${+r.y*100}%;width:${+r.w*100}%;height:${+r.h*100}%;background:${hex(x.color,'#F4D35E')}"></i>`)).join('');
  const m=[...mine('bookmark'),...mine('pnote'),...mine('hl'),...mine('quote')].sort((a,b)=>(+a.page)-(+b.page));
- $('#rmarks').innerHTML='<h3>Marcas de este libro</h3>'+(m.map(x=>`<div class="row"><span class="dot" style="background:${hex(x.color,'#6E9F8C')}"></span><div class="t"><b>${esc(x.title||'Resaltado')}</b><small>${{bookmark:'Marcador',pnote:'Nota',hl:'Resaltado',quote:'Cita'}[x.type]} · p. ${+x.page||'–'}</small>${+x.page?btn('rgo','Ir',`data-page="${+x.page}"`):''}</div>${x.type==='hl'?btn('rdel','Quitar',`data-id="${x.id}"`,'ghost'):editBtn(x)}</div>`).join('')||empty('Todavía no marcaste nada.'));
+ $('#rmarks').innerHTML=`<div class="head"><h3>Marcas de este libro</h3>${btn('rside','✕','aria-label="Cerrar panel"','ghost')}</div>`+(m.map(x=>`<div class="row"><span class="dot" style="background:${hex(x.color,'#6E9F8C')}"></span><div class="t"><b>${esc(x.title||'Resaltado')}</b><small>${{bookmark:'Marcador',pnote:'Nota',hl:'Resaltado',quote:'Cita'}[x.type]} · p. ${+x.page||'–'}</small>${+x.page?btn('rgo','Ir',`data-page="${+x.page}"`):''}</div>${x.type==='hl'?btn('rdel','Quitar',`data-id="${x.id}"`,'ghost'):editBtn(x)}</div>`).join('')||empty('Todavía no marcaste nada.'));
  $('[data-a=rmark]').textContent=mine('bookmark').some(x=>+x.page===rd.page)?'★ Marcada':'Marcador'}
 function goPage(p){if(!rd?.doc)return;rd.page=Math.min(Math.max(1,p||1),rd.doc.numPages);drawPage();$('#rscroll').scrollTop=0;clearTimeout(saveT);const me=rd;saveT=setTimeout(()=>{const b=items.get(me.id);if(b)put({...b,page:me.page,status:b.status==='Por leer'?'Leyendo':b.status,log:{...b.log,[today()]:true}})},900)}
 function closeReader(){rd=null;picked=null;$('#reader').hidden=true;$('#reader').innerHTML='';document.body.style.overflow='';render()}
 document.addEventListener('selectionchange',()=>{const s=getSelection(),box=$('#rpagebox');if(!rd||!box||!s.rangeCount||s.isCollapsed)return;const r=s.getRangeAt(0);if(!box.contains(r.commonAncestorContainer))return;const b=box.getBoundingClientRect();
  picked={page:rd.page,text:s.toString().replace(/\s+/g,' ').trim().slice(0,1500),rects:[...r.getClientRects()].filter(q=>q.width>1&&q.width<b.width*.99).slice(0,60).map(q=>({x:+((q.left-b.left)/b.width).toFixed(4),y:+((q.top-b.top)/b.height).toFixed(4),w:+(q.width/b.width).toFixed(4),h:+(q.height/b.height).toFixed(4)}))}});
 function readerAction(a,el){
- if(a==='rclose')closeReader();else if(a==='rprev')goPage(rd.page-1);else if(a==='rnext')goPage(rd.page+1);else if(a==='rgo')goPage(+el.dataset.page);
+ if(a==='rside'){const o=$('#rmarks').classList.toggle('open');document.querySelector('.rbar [data-a=rside]').setAttribute('aria-expanded',o)}else if(a==='rclose')closeReader();else if(a==='rprev')goPage(rd.page-1);else if(a==='rnext')goPage(rd.page+1);else if(a==='rgo'){goPage(+el.dataset.page);if(innerWidth<900)$('#rmarks').classList.remove('open')}
  else if(a==='rzoom'){rd.zoom=Math.min(3,Math.max(.5,rd.zoom+.25*el.dataset.n));drawPage()}
  else if(a==='rdel')del(el.dataset.id);
  else if(a==='rnote')openForm('pnote',{book:rd.id,page:rd.page});
@@ -622,7 +737,7 @@ let armed=null;
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(e.target.closest('aside a'))document.body.classList.remove('open');
  if(document.body.classList.contains('open')&&!e.target.closest('aside,[data-a=menu]'))document.body.classList.remove('open');
  if(!el||el.matches('input,select'))return;const a=el.dataset.a,id=el.dataset.id,x=items.get(id);
- if(rd&&/^r(close|prev|next|go|zoom|del|note|mark|quote|hl)$/.test(a)){readerAction(a,el);return}
+ if(rd&&/^r(close|prev|next|go|zoom|del|note|mark|quote|hl|side)$/.test(a)){readerAction(a,el);return}
  if(a==='menu')document.body.classList.toggle('open');
  else if(a==='collapse')document.body.classList.toggle('collapsed');
  else if(a==='mode')setS({mode:document.body.dataset.mode==='dark'?'light':'dark'});
@@ -638,8 +753,12 @@ document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(e
  else if(a==='delTheme'){if(el.textContent!=='Confirmar'){el.textContent='Confirmar';return}setS({themes:S().themes.filter((_,i)=>i!==+el.dataset.i)})}
  else if(a==='bookview')setS({bookView:el.dataset.v})
  else if(a==='swatch'){ui.hl=el.dataset.v;$('#rcolor').value=ui.hl}
+ else if(a==='memview')setS({memView:el.dataset.v})
+ else if(a==='photo'){lastFocus=el;$('#modal').innerHTML=`<div role="dialog" aria-modal="true" aria-label="${esc(x.title)}" class="viewer">${img(x.img)}<h2>${esc(x.title)}</h2><p class="mute">${join(fmt(x.date,{dateStyle:'long'}),esc(x.album))}</p><p>${esc(x.desc)}</p><div class="chips">${btn('edit','Editar',`data-id="${x.id}"`)}${btn('close','Cerrar')}</div></div>`;$('#modal').hidden=false}
  else if(a==='logout')window.silverAuth.out();
  else if(a==='pass'){const v=$('#newpass').value;if(v.length<8){toast('Usá al menos 8 caracteres.');return}window.silverAuth.password(v).then(m=>{toast(m?'No se pudo cambiar: '+m:'Contraseña cambiada');if(!m&&$('#newpass'))$('#newpass').value=''})}
+ else if(a==='lock')window.silverAuth.lock();
+ else if(a==='changekey'){const o=$('#oldkey').value,n=$('#newkey').value;if(n.length<12){toast('Usá al menos 12 caracteres.');return}window.silverAuth.changeKey(o,n).then(m=>toast(m||'Clave cambiada'))}
  else if(a==='rgoal')openForm('rgoal',items.get('rgoal')||{id:'rgoal'});
  else if(a==='read')openBook(id,+el.dataset.page||0);
  else if(a==='tab'){ui[el.dataset.key]=el.dataset.v;render()}
